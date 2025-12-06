@@ -1,5 +1,3 @@
-You've already received the complete README.md file in a previous response. Here it is again, ready to be copied and pasted directly into a new file named README.md in your project's root directory for your GitHub commit.
-
 🚀 AI Content Studio MVP: The Creative Velocity Engine
 Overview
 The AI Content Studio is a proof-of-concept (MVP) demonstrating a scalable, AI-powered marketing tool that transforms a simple campaign brief into a set of optimized, on-brand, and regulatory-compliant digital advertising assets (copy + visual prompts).
