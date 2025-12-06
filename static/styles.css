@@ -1,0 +1,380 @@
+/* 1. Global & Typography */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400&display=swap');
+
+:root {
+    /* Core Palette (Inspired by Tailwind's Blue and Amber) */
+    --color-primary: #3b82f6; /* Blue-500 for main actions */
+    --color-secondary: #f59e0b; /* Amber-500 for alerts/focus */
+    
+    /* Backgrounds & Text */
+    --color-bg-light: #ffffff;
+    --color-bg-dark: #f9fafb; /* Lighter control panel bg */
+    --color-text-dark: #1f2937; /* Gray-900 */
+    --color-text-light: #6b7280; /* Gray-500 (Subtext/Labels) */
+
+    /* Status Colors */
+    --color-success-bg: #ecfdf5; /* Green-50 */
+    --color-success-text: #059669; /* Green-600 */
+    --color-risk-bg: #fef2f2; /* Red-50 */
+    --color-risk-text: #ef4444; /* Red-600 */
+    --color-caution-bg: #fffbeb; /* Yellow-50 */
+    --color-caution-text: #d97706; /* Yellow-600 */
+
+    --border-color: #e5e7eb; /* Gray-200 */
+    --border-radius-lg: 0.5rem; /* 8px */
+    --shadow-elevation: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --transition-duration: 0.2s;
+}
+
+body { 
+    font-family: 'Inter', sans-serif; 
+    margin: 0; 
+    background-color: var(--color-bg-dark); 
+    color: var(--color-text-dark); 
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+/* 2. Layout & Container */
+.container { 
+    max-width: 1400px;
+    margin: 3rem auto; /* 48px margin */
+    padding: 0 1.5rem; /* 24px padding on sides */
+    display: grid; 
+    grid-template-columns: 320px 1fr; /* Slightly narrower input column */
+    gap: 2.5rem; /* 40px gap */
+}
+
+.panel {
+    padding: 2rem; /* 32px padding */
+    border-radius: var(--border-radius-lg); 
+    background: var(--color-bg-light);
+    box-shadow: var(--shadow-elevation); 
+    border: 1px solid var(--border-color);
+    transition: all var(--transition-duration) ease-in-out;
+}
+
+.sidebar {
+    position: sticky;
+    top: 1.5rem;
+    align-self: start;
+    z-index: 10;
+}
+
+/* 3. Headings & Separators */
+h1 { 
+    color: var(--color-primary); 
+    border-bottom: 2px solid var(--border-color); 
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+    font-size: 1.75rem;
+    letter-spacing: -0.025em; /* Tightened letter spacing */
+}
+h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+}
+h4 {
+    font-size: 1rem;
+    color: var(--color-text-light);
+    margin: 0.75rem 0 0.25rem 0;
+    font-weight: 500;
+}
+hr {
+    border: 0;
+    height: 1px;
+    background: var(--border-color);
+    margin: 1.5rem 0;
+}
+
+/* 4. Form Elements */
+label { 
+    display: block; 
+    margin-top: 1rem; 
+    font-weight: 600; 
+    font-size: 0.875rem; /* 14px */
+    color: var(--color-text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+input, select, textarea { 
+    width: 100%; 
+    padding: 0.625rem 0.75rem; /* 10px padding */
+    margin-top: 0.375rem; /* 6px */
+    border: 1px solid var(--border-color); 
+    border-radius: 0.375rem; /* 6px */
+    box-sizing: border-box; 
+    background-color: var(--color-bg-light); 
+    color: var(--color-text-dark);
+    transition: border-color var(--transition-duration), box-shadow var(--transition-duration);
+}
+input:focus, select:focus, textarea:focus {
+    border-color: var(--color-primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25); /* Focus Ring effect */
+}
+textarea {
+    min-height: 90px;
+}
+
+/* 5. Buttons & Loader */
+button { 
+    background-color: var(--color-primary); 
+    color: white; 
+    padding: 0.75rem 1.5rem; 
+    border: none; 
+    border-radius: 0.5rem; 
+    cursor: pointer; 
+    margin-top: 2rem;
+    font-size: 1rem; 
+    font-weight: 600;
+    transition: background-color var(--transition-duration), transform 0.1s;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.2);
+}
+button:hover { 
+    background-color: #2563eb; 
+    transform: translateY(-1px); /* Subtle lift */
+    box-shadow: 0 6px 10px -1px rgba(59, 130, 246, 0.3);
+}
+button:active {
+    transform: translateY(0);
+}
+.loader { 
+    border: 4px solid var(--border-color); 
+    border-top: 4px solid var(--color-secondary); 
+    border-radius: 50%; 
+    width: 20px; 
+    height: 20px; 
+    animation: spin 1s linear infinite; 
+    display: none; 
+    margin-left: 1rem; 
+    flex-shrink: 0;
+}
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+
+/* 6. Risk Indicators and Disclaimers */
+.risk-label {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.25rem 0.625rem;
+    border-radius: 9999px; /* Pill shape */
+    margin-left: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Status Colors */
+.risk-safe { 
+    background-color: var(--color-success-bg); 
+    color: var(--color-success-text); 
+}
+.risk-risky { 
+    background-color: var(--color-risk-bg); 
+    color: var(--color-risk-text); 
+}
+.risk-low-clarity { 
+    background-color: var(--color-caution-bg); 
+    color: var(--color-caution-text); 
+}
+
+/* Disclaimer Box (Regulatory Alert) */
+.disclaimer-box { 
+    background-color: var(--color-risk-bg);
+    border: 1px solid var(--color-risk-text); 
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+    border-radius: 0.5rem;
+}
+.disclaimer-box h3 {
+    color: var(--color-risk-text);
+    margin-top: 0;
+}
+.disclaimer-box code {
+    background: var(--color-bg-light);
+    border: 1px dashed var(--color-risk-text);
+}
+
+/* Code/Prompt Styling */
+.creative-card p code, .modal-creative-card p code {
+    display: block;
+    background: #eff6ff; /* Blue-50 background for prompts */
+    color: var(--color-text-dark);
+    padding: 0.75rem;
+    border-radius: 0.25rem;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.875rem;
+    white-space: pre-wrap;
+    border: 1px solid #dbeafe; /* Blue-200 border */
+}
+
+/* --- 7. Alert Popup Styling --- */
+#generatingAlert {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    background-color: var(--color-bg-light);
+    color: var(--color-text-dark);
+    padding: 1.5rem 2rem;
+    border-radius: var(--border-radius-lg);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease-in-out;
+    border: 1px solid var(--border-color);
+}
+
+#generatingAlert.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+#generatingAlert p {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+}
+#generatingAlert .alert-spinner {
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid var(--color-primary);
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    animation: spin 1s linear infinite;
+    margin-right: 0.75rem;
+}
+
+/* --- 8. Modal Styling (Creative Viewer) --- */
+
+/* Modal Backdrop */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; 
+    z-index: 2000; 
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.7); 
+    backdrop-filter: blur(5px);
+    animation: fadeIn 0.3s;
+}
+
+/* Modal Container/Window */
+.modal-content {
+    background-color: var(--color-bg-light);
+    margin: 5% auto; 
+    padding: 2rem;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-elevation);
+    width: 90%;
+    max-width: 800px;
+    position: relative;
+    animation: slideIn 0.3s ease-out;
+}
+
+.close-button {
+    color: var(--color-text-light);
+    float: right;
+    font-size: 2rem;
+    font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: var(--color-risk-text);
+}
+
+/* Modal Body for Creative Cards */
+.modal-body {
+    margin-top: 1.5rem;
+    position: relative;
+    height: 600px;
+    display: flex;
+    align-items: stretch;
+}
+
+/* Creative Card inside Modal (The single view) */
+.modal-creative-card {
+    display: none;
+    width: 100%;
+    height: 600px;
+    padding: 1.5rem;
+    box-sizing: border-box;
+    background-color: #fcfcfc;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+    overflow-y: auto;
+    overflow-x: hidden;
+    flex-shrink: 0;
+}
+
+/* Navigation Controls */
+.modal-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+    margin-top: 1.5rem;
+}
+
+.nav-button {
+    background-color: var(--color-text-light);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    font-weight: 500;
+    transition: background-color 0.2s;
+    cursor: pointer;
+}
+
+.nav-button:hover:not(:disabled) {
+    background-color: var(--color-primary);
+}
+
+.nav-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#creativeCounter {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+/* Custom Bolding for Key Headers */
+.modal-creative-card h4 {
+    /* Ensures the headings inside the modal are dark and bold */
+    font-weight: 700 !important;
+    color: var(--color-text-dark) !important;
+}
+
+/* Keyframe Animations */
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+@keyframes slideIn {
+    from {transform: translateY(-20px) scale(0.95);}
+    to {transform: translateY(0) scale(1);}
+}

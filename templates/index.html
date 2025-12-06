@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Content Studio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+<div id="generatingAlert">
+    <p><span class="alert-spinner"></span> Generating Platform Assets... One Moment.</p>
+</div>
+<div class="container">
+    <div class="sidebar panel">
+        <h1>🎯 Campaign Brief Input</h1>
+        <form id="briefForm">
+            <label for="industry">Industry / Category (Crucial)</label>
+            <select id="industry" required>
+                <option value="Healthcare">Healthcare (Sensitive)</option>
+                <option value="Finance">Finance (Sensitive)</option>
+                <option value="E-commerce">E-commerce</option>
+                <option value="SaaS">SaaS</option>
+                <option value="Education">Education</option>
+            </select>
+
+            <label for="platform">Platform Target</label>
+            <select id="platform" required>
+                <option value="Meta/Facebook">Meta/Facebook</option>
+                <option value="TikTok/Reels">TikTok/Reels</option>
+                <option value="LinkedIn">LinkedIn</option>
+                <option value="Google Ads">Google Ads</option>
+            </select>
+
+            <label for="objective">Campaign Objective</label>
+            <select id="objective" required>
+                <option value="Conversion">Conversion (Buy/Sign Up)</option>
+                <option value="Consideration">Consideration (Learn/Trial)</option>
+                <option value="Awareness">Awareness (Reach/Views)</option>
+            </select>
+
+            <label for="audience">Target Audience</label>
+            <textarea id="audience" required placeholder="e.g. Women, 35-55, interested in holistic wellness and family health."></textarea>
+
+            <label for="message">Key Message / Angle</label>
+            <textarea id="message" required placeholder="The core promise: e.g. 'A 5-minute daily routine to boost joint health.'"></textarea>
+
+            <button type="submit" id="generateButton">Generate Creatives</button>
+            <div class="loader" id="loader"></div>
+        </form>
+    </div>
+
+    <div class="results panel">
+        <h1>✨ Creative Dashboard</h1>
+        <div id="disclaimerArea">
+            </div>
+        
+        <div id="creativeOutputs">
+            <p>Enter your brief and click 'Generate' to see your platform-ready creative variations.</p>
+            
+            <button id="reviewCreativesButton" style="display: none; background-color: #059669;">
+                Review Creatives (0)
+            </button> 
+        </div>
+    </div>
+</div>
+
+<div id="creativeModal" class="modal">
+    <div class="modal-content">
+        <span class="close-button">&times;</span>
+        <div id="modalBody" class="modal-body">
+            </div>
+        <div class="modal-nav">
+            <button id="prevButton" class="nav-button">&larr; Previous</button>
+            <span id="creativeCounter">1 / 5</span>
+            <button id="nextButton" class="nav-button">Next &rarr;</button>
+        </div>
+    </div>
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
